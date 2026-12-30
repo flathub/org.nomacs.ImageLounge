@@ -1,7 +1,7 @@
 {
     "app-id": "org.nomacs.ImageLounge",
     "runtime": "org.kde.Platform",
-    "runtime-version": "6.11",
+    "runtime-version": "6.12",
     "sdk": "org.kde.Sdk",
     "finish-args": [
         "--device=dri",
@@ -113,7 +113,8 @@
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DENABLE_QUAZIP=ON",
                 "-DENABLE_TESTING=OFF",
-                "-DQT_VERSION_MAJOR=6"
+                "-DQT_VERSION_MAJOR=6",
+                "-DENABLE_DBUS=OFF"
             ],
             "subdir": "ImageLounge",
             "sources": [
@@ -121,6 +122,14 @@
                     "type": "archive",
                     "url": "https://github.com/nomacs/nomacs/archive/refs/tags/3.23.5.tar.gz",
                     "sha512": "dccf41530b237b6c389fdf86892f05f42b1473c76a66f4d502bc3173b8af22b88225faf9f6cdccbaac9287511ed24e2e1802c165a67176ef62ea28f7607b9613"
+                },
+                {
+                    "type": "patch",
+                    "path": "patches/001-invalid_memory_allocation_in_roh.patch"
+                },
+                {
+                    "type": "patch",
+                    "path": "patches/002-unchecked_bounds_on_tga.patch"
                 }
             ]
         }
